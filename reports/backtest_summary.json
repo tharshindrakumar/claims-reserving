@@ -1,0 +1,74 @@
+{
+  "usaa": {
+    "Chain ladder (paid)": 1964890.1,
+    "Chain ladder (incurred)": 1694540.6,
+    "Bornhuetter-Ferguson": 2138906.9,
+    "Cape Cod": 2050325.9,
+    "Cape Cod (trended)": 1819270.2,
+    "Berquist-Sherman (proxy)": 1399701.8,
+    "Actual": 1745835.0
+  },
+  "usaa_trend": -0.033,
+  "all_companies": {
+    "in_file": 146,
+    "run": 87,
+    "scored": 73,
+    "table": {
+      "Chain ladder (paid)": {
+        "Median error": 0.1648,
+        "Median absolute error": 0.2057,
+        "Within +/-10%": 0.274,
+        "Over-reserved (share)": 0.7945,
+        "Closest of the six": 0.1096,
+        "Portfolio error (sum)": 0.1086
+      },
+      "Chain ladder (incurred)": {
+        "Median error": -0.0009,
+        "Median absolute error": 0.1063,
+        "Within +/-10%": 0.4932,
+        "Over-reserved (share)": 0.4932,
+        "Closest of the six": 0.2603,
+        "Portfolio error (sum)": 0.032
+      },
+      "Bornhuetter-Ferguson": {
+        "Median error": 0.2131,
+        "Median absolute error": 0.227,
+        "Within +/-10%": 0.2329,
+        "Over-reserved (share)": 0.7945,
+        "Closest of the six": 0.0822,
+        "Portfolio error (sum)": 0.2178
+      },
+      "Cape Cod": {
+        "Median error": 0.2091,
+        "Median absolute error": 0.2271,
+        "Within +/-10%": 0.2603,
+        "Over-reserved (share)": 0.7945,
+        "Closest of the six": 0.0822,
+        "Portfolio error (sum)": 0.1777
+      },
+      "Cape Cod (trended)": {
+        "Median error": 0.0757,
+        "Median absolute error": 0.1773,
+        "Within +/-10%": 0.3014,
+        "Over-reserved (share)": 0.6575,
+        "Closest of the six": 0.2055,
+        "Portfolio error (sum)": 0.0725
+      },
+      "Berquist-Sherman (proxy)": {
+        "Median error": -0.0419,
+        "Median absolute error": 0.1815,
+        "Within +/-10%": 0.3425,
+        "Over-reserved (share)": 0.411,
+        "Closest of the six": 0.2603,
+        "Portfolio error (sum)": -0.0407
+      }
+    },
+    "mack": {
+      "companies": 73,
+      "median_z": -1.1186,
+      "inside_90pct_band": 0.6164,
+      "below_band (over-reserved)": 0.3425,
+      "above_band (under-reserved)": 0.0411
+    }
+  }
+}
