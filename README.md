@@ -22,6 +22,7 @@ Raw data isn't committed. See [`data/README.md`](data/README.md) for how to down
    - Mack (1993) standard error for the paid chain ladder.
    - Over-dispersed Poisson bootstrap (England & Verrall), 5,000 simulations, seed fixed in `src/config.py`.
    - Back-test: actual unpaid = paid at 120 months − paid at end-1997.
+3. **Extensions** ([`03_next_steps`](notebooks/03_next_steps.ipynb)): Berquist–Sherman proxy, Cape Cod with a trended a-priori, and the back-test across all companies (see below).
 
 ## Results
 
@@ -40,12 +41,41 @@ Paid chain ladder uncertainty: Mack standard error 148,923 (CV 7.6%); bootstrap 
 
 ![Bootstrap distribution vs actual](reports/figures/bootstrap_vs_actual.png)
 
+## Extensions: Berquist–Sherman, Cape Cod and an all-company back-test
+
+[`03_next_steps`](notebooks/03_next_steps.ipynb) tests the three fixes suggested by the USAA result, then repeats the back-test on every company with a complete triangle (87 of 146; 73 with at least US$1m actually unpaid). Same rules for every company, fitted to data up to 1997 only.
+
+USAA, total unpaid at end-1997 (actual 1,745,835):
+
+| Method | Reserve | Error vs actual |
+| --- | ---: | ---: |
+| Cape Cod (no trend) | 2,050,326 | +17.4% |
+| Cape Cod, trended a-priori (−3.3% a year, fitted on 1988–93) | 1,819,270 | +4.2% |
+| Berquist–Sherman proxy (paid ÷ incurred as settlement rate) | 1,399,702 | −19.8% |
+
+73 companies (error = reserve ÷ actual − 1):
+
+| Method | Median error | Median absolute error | Within ±10% | Closest of the six |
+| --- | ---: | ---: | ---: | ---: |
+| Chain ladder (paid) | +16.5% | 20.6% | 27% | 11% |
+| Chain ladder (incurred) | −0.1% | 10.6% | 49% | 26% |
+| Bornhuetter–Ferguson | +21.3% | 22.7% | 23% | 8% |
+| Cape Cod | +20.9% | 22.7% | 26% | 8% |
+| Cape Cod (trended) | +7.6% | 17.7% | 30% | 21% |
+| Berquist–Sherman proxy | −4.2% | 18.2% | 34% | 26% |
+
+![Back-test across companies](reports/figures/backtest_all_companies.png)
+
+- The paid chain ladder over-reserved for 79% of companies, so the USAA settlement-speed story is industry-wide for this vintage.
+- The incurred chain ladder was the most accurate. A trended Cape Cod removes most of the BF/Cape Cod bias, but its per-company trend (six points) is noisy.
+- The Berquist–Sherman adjustment needs closed claim counts, which this file doesn't have. The paid ÷ incurred proxy overcorrects on USAA and is not accurate across companies; treat it as a diagnostic.
+- Mack intervals are too narrow: 62% of companies fall inside the ±1.645 standard-error band (90% expected), and 34% fall on the over-reserved side.
+
 ## Limitations and next steps
 
-- One US company and one line. Results show method behaviour, not an industry view.
-- No tail factor, inflation adjustment or calendar-year effects.
-- Paid at 120 months still includes a few thousand of open case reserves, so "actual" is very slightly understated.
-- Next: Berquist–Sherman adjustment for the settlement-speed change, Cape Cod with a trended a-priori, and repeating the back-test across all companies in the database to see how often each method wins.
+- One line and one valuation date (1997), so results show method behaviour in one settlement-speed episode, not an industry ranking. 59 of 146 companies are skipped for incomplete triangles.
+- No tail factor, inflation adjustment or calendar-year effects. Paid at 120 months still includes a few thousand of open case reserves, so "actual" is very slightly understated.
+- Next: textbook Berquist–Sherman with claim counts (full Schedule P), an industry-level or rate-change-based trend for Cape Cod, and back-tests at other valuation years.
 
 ## Run it
 
@@ -61,7 +91,8 @@ Download the data (see [`data/README.md`](data/README.md)), then run the noteboo
 ```
 data/raw/          downloaded data (git-ignored)
 data/processed/    unused; triangles are built directly from the raw file
-notebooks/         01_triangles.ipynb, 02_reserves.ipynb
-src/               config (seed, paths) and data.py (loads triangles)
+notebooks/         01_triangles.ipynb, 02_reserves.ipynb, 03_next_steps.ipynb
+src/               config (seed, paths), data.py (loads triangles), methods.py (Berquist–Sherman proxy, Cape Cod, back-test)
+reports/           backtest_summary.json
 reports/figures/   charts saved by the notebooks
 ```
